@@ -1,0 +1,180 @@
+[
+  {
+    "n": 1,
+    "title": "Diagnostik tiga subtes",
+    "chapters": []
+  },
+  {
+    "n": 2,
+    "title": "PK bilangan · PU kuantitatif",
+    "chapters": [
+      "PK03",
+      "PU03"
+    ]
+  },
+  {
+    "n": 3,
+    "title": "PK + PM persen dan rasio",
+    "chapters": [
+      "PK01",
+      "PK03",
+      "PU04",
+      "PU05"
+    ]
+  },
+  {
+    "n": 4,
+    "title": "PU deduktif · induktif pengantar",
+    "chapters": [
+      "PUT1",
+      "PUT2"
+    ]
+  },
+  {
+    "n": 5,
+    "title": "PK bidang datar",
+    "chapters": [
+      "PK04"
+    ]
+  },
+  {
+    "n": 6,
+    "title": "PM geometri dan skala · PU induktif singkat",
+    "chapters": [
+      "PM02",
+      "PU01"
+    ]
+  },
+  {
+    "n": 7,
+    "title": "PK aljabar dan pertidaksamaan",
+    "chapters": [
+      "PK06",
+      "PK07",
+      "PU07"
+    ]
+  },
+  {
+    "n": 8,
+    "title": "Evaluasi bulan pertama",
+    "chapters": []
+  },
+  {
+    "n": 9,
+    "title": "PK garis lurus dan SPLDV",
+    "chapters": [
+      "PK07",
+      "PK08"
+    ]
+  },
+  {
+    "n": 10,
+    "title": "PM model linear · PU deduktif singkat",
+    "chapters": [
+      "PM04",
+      "PUT1"
+    ]
+  },
+  {
+    "n": 11,
+    "title": "PK fungsi, invers, komposisi",
+    "chapters": [
+      "PK10",
+      "PU07"
+    ]
+  },
+  {
+    "n": 12,
+    "title": "PM fungsi dan laju",
+    "chapters": [
+      "PM04",
+      "PM02",
+      "PU05"
+    ]
+  },
+  {
+    "n": 13,
+    "title": "PK statistika · PU kuantitatif singkat",
+    "chapters": [
+      "PK11",
+      "PU06"
+    ]
+  },
+  {
+    "n": 14,
+    "title": "PM penyajian data · PU induktif",
+    "chapters": [
+      "PM03",
+      "PU01"
+    ]
+  },
+  {
+    "n": 15,
+    "title": "PU tiga bagian",
+    "chapters": [
+      "PU01",
+      "PUT1",
+      "PUT2"
+    ]
+  },
+  {
+    "n": 16,
+    "title": "Evaluasi bulan kedua",
+    "chapters": []
+  },
+  {
+    "n": 17,
+    "title": "PK pola, deret, kuadrat",
+    "chapters": [
+      "PK12",
+      "PK06",
+      "PK02",
+      "PU02"
+    ]
+  },
+  {
+    "n": 18,
+    "title": "PM + PK peluang",
+    "chapters": [
+      "PK13",
+      "PM03"
+    ]
+  },
+  {
+    "n": 19,
+    "title": "PK + PM bangun ruang",
+    "chapters": [
+      "PK05",
+      "PM02"
+    ]
+  },
+  {
+    "n": 20,
+    "title": "Klinik PK dan PU",
+    "chapters": [
+      "PK16",
+      "PK09",
+      "PK02"
+    ]
+  },
+  {
+    "n": 21,
+    "title": "Simulasi PK + PU",
+    "chapters": []
+  },
+  {
+    "n": 22,
+    "title": "Simulasi PM",
+    "chapters": []
+  },
+  {
+    "n": 23,
+    "title": "Remedial terarah",
+    "chapters": []
+  },
+  {
+    "n": 24,
+    "title": "Evaluasi akhir",
+    "chapters": []
+  }
+]

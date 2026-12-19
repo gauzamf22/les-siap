@@ -1,0 +1,98 @@
+[
+  {
+    "source": "faq/apa-itu",
+    "title": "Apa itu Les SIAP UTBK",
+    "content": "Les SIAP UTBK adalah bimbingan belajar untuk persiapan UTBK SNBT 2027. Ada 3 subtes: Pengetahuan Kuantitatif (PK), Penalaran Matematika (PM), dan Penalaran Umum (PU). Tersedia 629 soal berkunci, 33 bab, dan 24 sesi terstruktur. Kelas tersedia online untuk seluruh Indonesia dan offline di Jogja.",
+    "tags": "tentang,platform,brand"
+  },
+  {
+    "source": "faq/cara-mulai",
+    "title": "Cara mulai belajar",
+    "content": "Mulai dari 10 soal gratis di halaman coba tanpa akun. Setelah itu daftar akun, tunggu persetujuan admin, lalu masuk ke dashboard. Di dashboard pilih menu Latihan, pilih bab atau subtes, kerjakan 12 soal, lalu lihat pembahasan setiap jawaban.",
+    "tags": "mulai,daftar,akun,latihan"
+  },
+  {
+    "source": "faq/verifikasi-akun",
+    "title": "Kenapa akun menunggu persetujuan",
+    "content": "Pendaftaran memakai email dan password. Setelah daftar, status akun menjadi menunggu. Admin akan memeriksa dan mengaktifkan akun. Selama menunggu, kamu bisa masuk tetapi dashboard belum terbuka. Halaman menunggu menampilkan status akun.",
+    "tags": "akun,verifikasi,admin,menunggu"
+  },
+  {
+    "source": "faq/paket-harga",
+    "title": "Paket dan harga",
+    "content": "Ada empat paket. Online Privat 8 sesi per bulan, 90 menit per sesi, Rp650.000. Online Grup 4 sesi per bulan, 120 menit per sesi, Rp350.000. Offline Privat 8 sesi per bulan, 120 menit per sesi, Rp850.000 di Jogja. Offline Grup 4 sesi per bulan, 150 menit per sesi, Rp450.000 di Jogja. Harga bisa berubah dan tertera di halaman paket.",
+    "tags": "paket,harga,biaya,online,offline"
+  },
+  {
+    "source": "faq/pembayaran",
+    "title": "Cara membayar dan mendaftar paket",
+    "content": "Pembayaran belum otomatis di situs. Untuk mendaftar paket atau menanyakan pembayaran, hubungi admin Fikri di WhatsApp 62 881 0107 88911. Sebutkan nama paket yang diminati. Admin akan menjelaskan langkah pembayaran dan mengaktifkan pendaftaran.",
+    "tags": "bayar,pembayaran,whatsapp,admin,paket"
+  },
+  {
+    "source": "faq/jadwal-kelas",
+    "title": "Jadwal kelas",
+    "content": "Kelas online dan offline dijadwalkan beberapa kali per bulan. Jadwal terdekat tampil di landing page dan di menu Jadwal pada dashboard. Kelas online memakai tautan meeting, kelas offline bertempat di Jogja. Datang 10 menit sebelum kelas dimulai.",
+    "tags": "jadwal,kelas,online,offline,jogja"
+  },
+  {
+    "source": "faq/subtes",
+    "title": "Subtes UTBK dan waktu resmi",
+    "content": "Pengetahuan Kuantitatif 20 soal dalam 20 menit, 20 bab. Penalaran Matematika 20 soal dalam 42,5 menit, 4 bab. Penalaran Umum 30 soal dalam 30 menit, 9 bab. Latihan di Les SIAP memakai timer sesuai waktu resmi per soal.",
+    "tags": "subtes,pk,pm,pu,waktu,timer"
+  },
+  {
+    "source": "faq/pembahasan",
+    "title": "Setiap jawaban punya pembahasan",
+    "content": "Setelah latihan dikumpulkan, setiap soal menampilkan jawabanmu, kunci jawaban, dan blok Kenapa yang menjelaskan alasan jawaban. Pembahasan diambil dari modul Les SIAP. Kalau pembahasan sebuah soal kosong, kunci tetap ditampilkan dan pembahasan lengkap dibahas di sesi kelas.",
+    "tags": "pembahasan,kenapa,kunci,jawaban,review"
+  },
+  {
+    "source": "faq/skor-xp",
+    "title": "Cara skor dan XP dihitung",
+    "content": "Skor adalah persentase jawaban benar dari total soal. XP berasal dari 10 poin per jawaban benar ditambah 20 poin bonus menyelesaikan latihan. Latihan yang kedaluwarsa tidak mendapat bonus. XP masuk ke peringkat semua waktu, sedangkan peringkat minggu ini menghitung XP tujuh hari terakhir.",
+    "tags": "skor,xp,peringkat,leaderboard,nilai"
+  },
+  {
+    "source": "faq/peringkat",
+    "title": "Peringkat dan privasi nama",
+    "content": "Peringkat menampilkan nama depan dan inisial nama belakang. Kamu bisa menyembunyikan nama dari peringkat lewat menu Profil dengan mematikan opsi tampil di peringkat. Peringkatmu sendiri tetap terlihat olehmu.",
+    "tags": "peringkat,leaderboard,nama,privasi,profil"
+  },
+  {
+    "source": "faq/lupa-password",
+    "title": "Lupa password",
+    "content": "Hubungi admin Fikri di WhatsApp 62 881 0107 88911. Admin bisa mengatur ulang password dari dashboard. Setelah diatur ulang, semua sesi lama keluar dan kamu masuk dengan password baru. Ganti password lewat menu Profil setelah berhasil masuk.",
+    "tags": "password,lupa,reset,akun,admin"
+  },
+  {
+    "source": "faq/tutor",
+    "title": "Tutor Les SIAP",
+    "content": "Kelas dipandu Fikri dan Fadhil. Fikri menangani koordinasi kelas dan pertanyaan paket. Fadhil mendampingi latihan dan pembahasan soal. Foto dan profil tutor tampil di bagian tutor pada landing page.",
+    "tags": "tutor,pengajar,fikri,fadhil"
+  },
+  {
+    "source": "faq/tryout",
+    "title": "Latihan per bab atau campuran",
+    "content": "Latihan bisa dimulai dari satu bab atau dari seluruh subtes. Setiap latihan berisi 12 soal acak dari bank soal aktif. Kalau soal pada bab itu kurang dari 12, semua soal tersedia dipakai. Timer mengikuti jumlah soal dan waktu resmi per subtes.",
+    "tags": "latihan,bab,soal,acak,timer"
+  },
+  {
+    "source": "faq/perangkat",
+    "title": "Perangkat yang didukung",
+    "content": "Situs berjalan di browser modern di laptop dan ponsel. Latihan mendukung keyboard angka 1 sampai 5 untuk memilih opsi. Animasi dikurangi otomatis kalau perangkat meminta reduced motion.",
+    "tags": "perangkat,browser,mobile,keyboard"
+  },
+  {
+    "source": "faq/keamanan-data",
+    "title": "Keamanan akun dan data",
+    "content": "Password disimpan sebagai hash Argon2id, bukan teks biasa. Sesi memakai cookie HttpOnly dan SameSite Lax. Semua endpoint siswa dibatasi ke akun sendiri. Admin tidak bisa melihat password, hanya bisa mengatur ulang.",
+    "tags": "keamanan,data,password,privasi"
+  },
+  {
+    "source": "faq/kontak",
+    "title": "Kontak admin",
+    "content": "WhatsApp admin Fikri: 62 881 0107 88911. Gunakan tombol Tanya admin di situs. Untuk pertanyaan paket, pembayaran, jadwal, atau kendala akun, sebutkan nama dan kendalamu supaya admin bisa membantu lebih cepat.",
+    "tags": "kontak,whatsapp,admin,bantuan"
+  }
+]

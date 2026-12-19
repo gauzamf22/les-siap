@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: lessiap
+          POSTGRES_PASSWORD: lessiap
+          POSTGRES_DB: lessiap
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lessiap -d lessiap"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://lessiap:lessiap@localhost:5432/lessiap
+      COOKIE_SECRET: ci-only-cookie-secret-at-least-32-characters-long
+      CORS_ORIGIN: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare env
+        run: |
+          ADMIN_PW="Ci!$(openssl rand -hex 8)Aa1"
+          FIKRI_PW="Ci!$(openssl rand -hex 8)Bb2"
+          FADHIL_PW="Ci!$(openssl rand -hex 8)Cc3"
+          cp apps/api/.env.example apps/api/.env
+          cp apps/web/.env.example apps/web/.env.local
+          sed -i "s|^DATABASE_URL=.*|DATABASE_URL=${DATABASE_URL}|" apps/api/.env
+          sed -i "s|^COOKIE_SECRET=.*|COOKIE_SECRET=${COOKIE_SECRET}|" apps/api/.env
+          sed -i "s|^SEED_ADMIN_PASSWORD=.*|SEED_ADMIN_PASSWORD=${ADMIN_PW}|" apps/api/.env
+          sed -i "s|^SEED_FIKRI_PASSWORD=.*|SEED_FIKRI_PASSWORD=${FIKRI_PW}|" apps/api/.env
+          sed -i "s|^SEED_FADHIL_PASSWORD=.*|SEED_FADHIL_PASSWORD=${FADHIL_PW}|" apps/api/.env
+      - run: pnpm --filter @lessiap/shared build
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Unit tests
+        run: pnpm test
+      - name: Copy check
+        run: pnpm check:copy
+      - name: Migrate
+        run: pnpm db:migrate
+      - name: Seed
+        run: pnpm db:seed
+      - name: Build
+        run: pnpm build
+      - name: Markdown link check
+        run: node scripts/check-links.mjs
+      - name: Secret scan
+        run: node scripts/check-secrets.mjs

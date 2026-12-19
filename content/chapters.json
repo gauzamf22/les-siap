@@ -1,0 +1,332 @@
+[
+  {
+    "id": "PK01",
+    "subtest": "PK",
+    "number": 1,
+    "title": "Pengukuran & Aritmetika Sosial",
+    "priority": "high",
+    "keywords": "satuan, skala, untung rugi, diskon, bunga, pajak, persen",
+    "questionCount": 16,
+    "sortOrder": 0
+  },
+  {
+    "id": "PK02",
+    "subtest": "PK",
+    "number": 2,
+    "title": "Himpunan",
+    "priority": "medium",
+    "keywords": "irisan, gabungan, komplemen, diagram Venn",
+    "questionCount": 12,
+    "sortOrder": 1
+  },
+  {
+    "id": "PK03",
+    "subtest": "PK",
+    "number": 3,
+    "title": "Bilangan",
+    "priority": "high",
+    "keywords": "operasi bilangan, pecahan, desimal, persen, KPK, FPB, faktor, prima, garis bilangan, teori bilangan",
+    "questionCount": 36,
+    "sortOrder": 2
+  },
+  {
+    "id": "PK04",
+    "subtest": "PK",
+    "number": 4,
+    "title": "Geometri Sudut & Bidang Datar",
+    "priority": "high",
+    "keywords": "sudut, segitiga, Pythagoras, segiempat, lingkaran, luas, keliling",
+    "questionCount": 36,
+    "sortOrder": 3
+  },
+  {
+    "id": "PK05",
+    "subtest": "PK",
+    "number": 5,
+    "title": "Bangun Ruang",
+    "priority": "medium",
+    "keywords": "kubus, balok, prisma, limas, tabung, kerucut, bola, volume, luas permukaan",
+    "questionCount": 12,
+    "sortOrder": 4
+  },
+  {
+    "id": "PK06",
+    "subtest": "PK",
+    "number": 6,
+    "title": "Aljabar",
+    "priority": "high",
+    "keywords": "bentuk aljabar, faktorisasi, persamaan kuadrat",
+    "questionCount": 24,
+    "sortOrder": 5
+  },
+  {
+    "id": "PK07",
+    "subtest": "PK",
+    "number": 7,
+    "title": "Persamaan Garis Lurus",
+    "priority": "high",
+    "keywords": "gradien, persamaan garis, pertidaksamaan linear, grafik garis",
+    "questionCount": 24,
+    "sortOrder": 6
+  },
+  {
+    "id": "PK08",
+    "subtest": "PK",
+    "number": 8,
+    "title": "Sistem Persamaan Linear",
+    "priority": "high",
+    "keywords": "SPLDV, SPLTV, eliminasi, substitusi, sistem linear kuadrat",
+    "questionCount": 24,
+    "sortOrder": 7
+  },
+  {
+    "id": "PK09",
+    "subtest": "PK",
+    "number": 9,
+    "title": "Trigonometri",
+    "priority": "medium",
+    "keywords": "perbandingan trigonometri, sudut istimewa, sin cos tan",
+    "questionCount": 12,
+    "sortOrder": 8
+  },
+  {
+    "id": "PK10",
+    "subtest": "PK",
+    "number": 10,
+    "title": "Fungsi, Invers & Komposisi",
+    "priority": "high",
+    "keywords": "domain, range, fungsi komposisi, fungsi invers, grafik fungsi",
+    "questionCount": 36,
+    "sortOrder": 9
+  },
+  {
+    "id": "PK11",
+    "subtest": "PK",
+    "number": 11,
+    "title": "Statistika",
+    "priority": "high",
+    "keywords": "mean, median, modus, kuartil, rata-rata gabungan",
+    "questionCount": 24,
+    "sortOrder": 10
+  },
+  {
+    "id": "PK12",
+    "subtest": "PK",
+    "number": 12,
+    "title": "Barisan & Deret",
+    "priority": "medium",
+    "keywords": "aritmetika, geometri, pola bilangan, suku ke-n, jumlah n suku",
+    "questionCount": 12,
+    "sortOrder": 11
+  },
+  {
+    "id": "PK13",
+    "subtest": "PK",
+    "number": 13,
+    "title": "Kaidah Pencacahan & Peluang",
+    "priority": "medium",
+    "keywords": "aturan perkalian, permutasi, kombinasi, peluang",
+    "questionCount": 12,
+    "sortOrder": 12
+  },
+  {
+    "id": "PK14",
+    "subtest": "PK",
+    "number": 14,
+    "title": "Transformasi",
+    "priority": "enrichment",
+    "keywords": "translasi, refleksi, rotasi, dilatasi",
+    "questionCount": 12,
+    "sortOrder": 13
+  },
+  {
+    "id": "PK15",
+    "subtest": "PK",
+    "number": 15,
+    "title": "Matriks",
+    "priority": "enrichment",
+    "keywords": "ordo, determinan, invers matriks",
+    "questionCount": 12,
+    "sortOrder": 14
+  },
+  {
+    "id": "PK16",
+    "subtest": "PK",
+    "number": 16,
+    "title": "Eksponen & Bentuk Akar",
+    "priority": "medium",
+    "keywords": "sifat eksponen, bentuk akar, merasionalkan penyebut",
+    "questionCount": 12,
+    "sortOrder": 15
+  },
+  {
+    "id": "PK17",
+    "subtest": "PK",
+    "number": 17,
+    "title": "Logaritma",
+    "priority": "enrichment",
+    "keywords": "sifat logaritma, persamaan logaritma",
+    "questionCount": 12,
+    "sortOrder": 16
+  },
+  {
+    "id": "PK18",
+    "subtest": "PK",
+    "number": 18,
+    "title": "Limit",
+    "priority": "enrichment",
+    "keywords": "limit aljabar, limit tak hingga",
+    "questionCount": 12,
+    "sortOrder": 17
+  },
+  {
+    "id": "PK19",
+    "subtest": "PK",
+    "number": 19,
+    "title": "Turunan",
+    "priority": "enrichment",
+    "keywords": "turunan, garis singgung, nilai maksimum minimum",
+    "questionCount": 12,
+    "sortOrder": 18
+  },
+  {
+    "id": "PK20",
+    "subtest": "PK",
+    "number": 20,
+    "title": "Integral",
+    "priority": "enrichment",
+    "keywords": "integral tak tentu, integral tentu, luas daerah",
+    "questionCount": 12,
+    "sortOrder": 19
+  },
+  {
+    "id": "PM01",
+    "subtest": "PM",
+    "number": 1,
+    "title": "Bilangan",
+    "priority": "high",
+    "keywords": "operasi bilangan, KPK FPB, aritmetika sosial, persen, diskon",
+    "questionCount": 24,
+    "sortOrder": 20
+  },
+  {
+    "id": "PM02",
+    "subtest": "PM",
+    "number": 2,
+    "title": "Pengukuran & Geometri",
+    "priority": "high",
+    "keywords": "bidang datar, bangun ruang, skala, denah, debit, laju, satuan",
+    "questionCount": 36,
+    "sortOrder": 21
+  },
+  {
+    "id": "PM03",
+    "subtest": "PM",
+    "number": 3,
+    "title": "Data",
+    "priority": "high",
+    "keywords": "tabel, diagram, penyajian data, ukuran pemusatan, peluang, pencacahan",
+    "questionCount": 36,
+    "sortOrder": 22
+  },
+  {
+    "id": "PM04",
+    "subtest": "PM",
+    "number": 4,
+    "title": "Aljabar",
+    "priority": "high",
+    "keywords": "SPL, barisan, fungsi, pemodelan linear, tarif",
+    "questionCount": 24,
+    "sortOrder": 23
+  },
+  {
+    "id": "PU01",
+    "subtest": "PU",
+    "number": 1,
+    "title": "Induktif: Statistik, Tabel & Prediksi",
+    "priority": "high",
+    "keywords": "pola data, prediksi, tabel, grafik, kesimpulan data",
+    "questionCount": 25,
+    "sortOrder": 24
+  },
+  {
+    "id": "PU02",
+    "subtest": "PU",
+    "number": 2,
+    "title": "Kuantitatif: Barisan Bilangan",
+    "priority": "medium",
+    "keywords": "pola bilangan, barisan, deret, suku berikutnya",
+    "questionCount": 12,
+    "sortOrder": 25
+  },
+  {
+    "id": "PU03",
+    "subtest": "PU",
+    "number": 3,
+    "title": "Kuantitatif: Aritmetika",
+    "priority": "high",
+    "keywords": "hitung cepat, pecahan, persen, operasi",
+    "questionCount": 12,
+    "sortOrder": 26
+  },
+  {
+    "id": "PU04",
+    "subtest": "PU",
+    "number": 4,
+    "title": "Kuantitatif: Aritmetika Sosial",
+    "priority": "medium",
+    "keywords": "untung rugi, diskon, bunga, harga per unit",
+    "questionCount": 12,
+    "sortOrder": 27
+  },
+  {
+    "id": "PU05",
+    "subtest": "PU",
+    "number": 5,
+    "title": "Kuantitatif: Perbandingan",
+    "priority": "high",
+    "keywords": "rasio, perbandingan senilai, berbalik nilai, kecepatan",
+    "questionCount": 12,
+    "sortOrder": 28
+  },
+  {
+    "id": "PU06",
+    "subtest": "PU",
+    "number": 6,
+    "title": "Kuantitatif: Tabel Data Statistik",
+    "priority": "medium",
+    "keywords": "membaca tabel, rata-rata, persentase data",
+    "questionCount": 12,
+    "sortOrder": 29
+  },
+  {
+    "id": "PU07",
+    "subtest": "PU",
+    "number": 7,
+    "title": "Kuantitatif: Aljabar",
+    "priority": "medium",
+    "keywords": "persamaan, kecukupan data, aljabar sederhana",
+    "questionCount": 12,
+    "sortOrder": 30
+  },
+  {
+    "id": "PUT1",
+    "subtest": "PU",
+    "number": 1,
+    "title": "Deduktif: Kuantor, Silogisme & Implikasi",
+    "priority": "high",
+    "keywords": "semua, sebagian, jika maka, kontraposisi, modus ponens, modus tollens, silogisme, penalaran posisi",
+    "questionCount": 24,
+    "sortOrder": 31
+  },
+  {
+    "id": "PUT2",
+    "subtest": "PU",
+    "number": 2,
+    "title": "Induktif: Simpulan & Kualitas Argumen",
+    "priority": "high",
+    "keywords": "memperkuat, memperlemah, asumsi, kesimpulan teks, argumen",
+    "questionCount": 24,
+    "sortOrder": 32
+  }
+]

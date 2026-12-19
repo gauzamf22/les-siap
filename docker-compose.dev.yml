@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lessiap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lessiap}
+      POSTGRES_DB: ${POSTGRES_DB:-lessiap}
+    ports:
+      - "${POSTGRES_PORT:-5437}:5432"
+    volumes:
+      - lessiap-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lessiap} -d ${POSTGRES_DB:-lessiap}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  lessiap-db:

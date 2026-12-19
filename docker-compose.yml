@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lessiap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lessiap}
+      POSTGRES_DB: ${POSTGRES_DB:-lessiap}
+    ports:
+      - "${POSTGRES_PORT:-5437}:5432"
+    volumes:
+      - lessiap-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lessiap} -d ${POSTGRES_DB:-lessiap}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    env_file:
+      - apps/api/.env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-lessiap}:${POSTGRES_PASSWORD:-lessiap}@db:5432/${POSTGRES_DB:-lessiap}
+      DATABASE_SSL: disable
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_FIKRI_PASSWORD: ${SEED_FIKRI_PASSWORD:-}
+      SEED_FADHIL_PASSWORD: ${SEED_FADHIL_PASSWORD:-}
+    ports:
+      - "${API_PORT:-3001}:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  lessiap-db:

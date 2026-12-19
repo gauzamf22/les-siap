@@ -1,0 +1,63 @@
+  1) [chromium] › e2e\smoke.spec.ts:33:3 › landing, copy, and intro › intro shows once per session, can be skipped, and landing renders 
+
+    Error: worker process exited unexpectedly (code=134, signal=null)
+
+  2) [chromium] › e2e\smoke.spec.ts:67:3 › landing, copy, and intro › visible landing copy has no word dash word pattern 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /[A-Za-z]\s*[-–—]\s*[A-Za-z]/
+    Received string:      "SIAP
+    UTBK 2027
+    Cara kerja
+    Program
+    Subtes
+    Tutor
+    Cerita
+    FAQ
+    Masuk
+    Coba gratis
+    
+    BIMBINGAN BELAJAR MANDIRI · UTBK 2027
+    
+    Belajar yang nyantol,
+    bukan cuma numpuk.
+    
+    629 soal berkunci, 33 bab, dan 24 sesi terstruktur untuk PK, PM, dan PU. Setiap jawaban dibahas sampai alasannya jelas.
+    
+    Coba 10 soal gratis
+    →
+    Lihat paket
+    SOAL BERKUNCI
+    629
+    BAB
+    33
+    SUBTES
+    3
+    
+    Tanpa akun untuk kuis pertama. Tanpa kartu kredit.
+    
+    LATIHAN HARI INI
+    
+    Bilangan & operasi
+    
+    12 SOAL
+    A
+    2/3
+    B
+    3/4
+    C
+    4/5
+    Benar
+    
+    KENAPA
+    
+    Samakan penyebut dulu: 2/3 = 10/15, 3/4 = 11,25/15, 4/5 = 12/15. Jadi 4/5 paling besar.
+    
+    STREAK
+    
+    7 hari
+    
+    PK
+    
+    Pengetahuan Kuantitatif
