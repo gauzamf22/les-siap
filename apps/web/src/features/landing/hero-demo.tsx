@@ -68,17 +68,21 @@ export function HeroDemoCard() {
         })}
       </div>
 
-      <div className="mt-4 rounded-xl bg-brand-deep p-3.5 text-paper">
-        <div className="flex items-center justify-between">
-          <p className="font-mono text-[0.58rem] tracking-[0.16em] text-lime">KENAPA</p>
-          {picked ? (
+      {picked ? (
+        <div className="mt-4 rounded-xl bg-brand-deep p-3.5 text-paper">
+          <div className="flex items-center justify-between">
+            <p className="font-mono text-[0.58rem] tracking-[0.16em] text-lime">KENAPA</p>
             <span className="font-mono text-[0.55rem] text-paper/60">{correct ? "JAWABANMU TEPAT" : "LIHAT KUNCI"}</span>
-          ) : null}
+          </div>
+          <p className="mt-1 text-[0.82rem] leading-relaxed text-paper/85">
+            Samakan penyebut dulu: 2/3 = 10/15, 3/4 = 11,25/15, 4/5 = 12/15. Jadi 4/5 paling besar.
+          </p>
         </div>
-        <p className="mt-1 text-[0.82rem] leading-relaxed text-paper/85">
-          Samakan penyebut dulu: 2/3 = 10/15, 3/4 = 11,25/15, 4/5 = 12/15. Jadi 4/5 paling besar.
+      ) : (
+        <p className="mt-4 rounded-xl border border-dashed border-line bg-paper px-3.5 py-3 text-[0.78rem] text-ink-soft">
+          Pembahasan muncul setelah kamu memilih jawaban.
         </p>
-      </div>
+      )}
     </div>
   );
 }

@@ -110,17 +110,23 @@ export function DrillShowcase() {
             })}
           </div>
 
-          <div className="mt-4 rounded-2xl bg-brand-deep p-4 text-paper">
-            <div className="flex items-center justify-between">
-              <p className="font-mono text-[0.55rem] tracking-[0.16em] text-lime">KENAPA</p>
-              <span className="font-mono text-[0.55rem] text-paper/50">
-                {picked ? (correct ? "JAWABANMU TEPAT" : "LIHAT KUNCI") : "PEMBAHASAN"}
-              </span>
+          {picked ? (
+            <div className="mt-4 rounded-2xl bg-brand-deep p-4 text-paper">
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-[0.55rem] tracking-[0.16em] text-lime">KENAPA</p>
+                <span className="font-mono text-[0.55rem] text-paper/50">
+                  {correct ? "JAWABANMU TEPAT" : "LIHAT KUNCI"}
+                </span>
+              </div>
+              <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/85">
+                (2 + 3)² − 2×3 = 25 − 6 = 19. Kerjakan tanda kurung dulu, lalu perkalian, baru pengurangan.
+              </p>
             </div>
-            <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/85">
-              (2 + 3)² − 2×3 = 25 − 6 = 19. Kerjakan tanda kurung dulu, lalu perkalian, baru pengurangan.
+          ) : (
+            <p className="mt-4 rounded-2xl border border-dashed border-line bg-paper px-4 py-3 text-[0.8rem] text-ink-soft">
+              Pembahasan muncul setelah kamu memilih jawaban.
             </p>
-          </div>
+          )}
 
           <div className="mt-4 flex items-center justify-between">
             <span className="font-mono text-[0.58rem] text-ink-soft">4 / 12</span>
