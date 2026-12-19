@@ -1,5 +1,14 @@
 # Deployment
 
+## Alamat aktif
+
+| Layanan | URL |
+|---|---|
+| Web | https://les-siap-web.vercel.app |
+| API | https://les-siap-api.vercel.app |
+| Health | https://les-siap-api.vercel.app/api/health |
+| Repositori | https://github.com/gauzamf22/les-siap |
+
 ## Topologi
 
 - Web Next.js 16 di Vercel, root directory `apps/web`.
