@@ -20,7 +20,7 @@ export function HowItWorks() {
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (
             <li key={step.step} className="relative">
-              <div className="card h-full p-5">
+              <div className="card h-full p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[0.66rem] tracking-[0.16em] text-brand">{step.step}</span>
                   {index < STEPS.length - 1 ? (

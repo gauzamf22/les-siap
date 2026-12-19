@@ -22,7 +22,7 @@ export function Intro() {
     setShow(true);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => finish(), reduced ? 800 : 4200);
+    const timer = window.setTimeout(() => finish(), reduced ? 650 : 3500);
     function finish() {
       try {
         sessionStorage.setItem(KEY, "1");

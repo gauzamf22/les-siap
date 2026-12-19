@@ -16,21 +16,40 @@ const LINKS = [
 ];
 
 export function SiteHeader() {
-  const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
       setSolid(y > 24);
-      setHidden(y > 140 && y > last);
-      last = y;
+      setProgress(max > 0 ? Math.min(1, y / max) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = LINKS.map((link) => document.querySelector(link.href)).filter(Boolean) as Element[];
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+    );
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -44,10 +63,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-transform duration-300",
-        hidden ? "-translate-y-[130%]" : "translate-y-0",
-      )}
+      className="fixed inset-x-0 top-0 z-40"
     >
       <div className="container-x pt-3 sm:pt-5">
         <div
@@ -65,7 +81,11 @@ export function SiteHeader() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-2 text-[0.83rem] font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+                aria-current={active === link.href ? "location" : undefined}
+                className={cn(
+                  "rounded-full px-3 py-2 text-[0.83rem] font-medium transition-colors hover:bg-ink/5 hover:text-ink",
+                  active === link.href ? "bg-lime/35 text-brand-deep" : "text-ink-soft",
+                )}
               >
                 {link.label}
               </a>
@@ -95,6 +115,10 @@ export function SiteHeader() {
               <span className={cn("absolute left-0 top-[10px] h-0.5 w-5 rounded bg-ink transition-transform", open && "-translate-y-[5px] -rotate-45")} />
             </span>
           </button>
+        </div>
+
+        <div aria-hidden="true" className="mx-4 mt-2 h-0.5 overflow-hidden rounded-full bg-line/70 sm:mx-6">
+          <div className="h-full origin-left rounded-full bg-brand transition-transform duration-150" style={{ transform: `scaleX(${progress})` }} />
         </div>
 
         {open ? (

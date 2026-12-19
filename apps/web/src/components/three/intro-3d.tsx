@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { LogoMark } from "@/components/brand/logo";
 import { cn } from "@/lib/cn";
 
-const DURATION = 3600;
+const DURATION = 3000;
 
 function labelTexture(title: string, subtitle: string): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
@@ -177,7 +177,10 @@ export function Intro3D({ onDone }: { onDone: () => void }) {
     const start = performance.now();
     let frame = 0;
     let doneTimer = 0;
-    const ease = (value: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, value)), 3);
+    const ease = (value: number) => {
+      const t = Math.min(1, Math.max(0, value));
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
 
     const tick = () => {
       const elapsed = performance.now() - start;
@@ -189,9 +192,9 @@ export function Intro3D({ onDone }: { onDone: () => void }) {
         slab.mesh.rotation.z = slab.rot * (1 - local);
       }
       ring.scale.setScalar(ease(progress / 0.45));
-      ring.rotation.z = elapsed * 0.00025;
+      ring.rotation.z = elapsed * 0.00016;
       particleMaterial.opacity = Math.min(0.9, progress / 0.5);
-      particles.rotation.y = elapsed * 0.00004;
+      particles.rotation.y = elapsed * 0.000025;
       group.rotation.y = Math.sin(elapsed * 0.0004) * 0.08 + pointer.x * 0.06;
       camera.position.x += (pointer.x * 0.45 - camera.position.x) * 0.04;
       camera.position.y += (1.7 + pointer.y * -0.25 - camera.position.y) * 0.04;
@@ -226,6 +229,8 @@ export function Intro3D({ onDone }: { onDone: () => void }) {
 
     const skipButton = document.getElementById("intro-skip");
     skipButton?.addEventListener("click", skip);
+    const overlay = skipButton?.parentElement;
+    overlay?.addEventListener("click", skip);
 
     return () => {
       cancelAnimationFrame(frame);
@@ -234,6 +239,7 @@ export function Intro3D({ onDone }: { onDone: () => void }) {
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("webglcontextlost", onLost);
       skipButton?.removeEventListener("click", skip);
+      overlay?.removeEventListener("click", skip);
       for (const item of disposables) item.dispose();
       renderer.dispose();
       scene.clear();
@@ -275,7 +281,7 @@ export function Intro3D({ onDone }: { onDone: () => void }) {
           Belajar yang nyantol
         </p>
         <div className="mt-2 h-0.5 w-40 overflow-hidden rounded-full bg-paper/15">
-          <div className="h-full w-full origin-left animate-[grow_3.4s_linear_forwards] bg-lime" />
+          <div className="h-full w-full origin-left animate-[grow_2.9s_linear_forwards] bg-lime" />
         </div>
       </div>
 

@@ -136,7 +136,7 @@ export function Hero({ data }: { data: LandingPayload }) {
               {CARDS.map((card, index) => (
                 <div
                   key={card.code}
-                  className={`${card.tone} rounded-2xl p-3.5 shadow-soft sm:first:translate-y-3`}
+                  className={`${card.tone} rounded-2xl p-3.5 shadow-soft transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lift sm:first:mt-3`}
                   style={{ animationDelay: `${index * 80}ms` }}
                 >
                   <p className="font-mono text-[0.62rem] tracking-[0.16em] opacity-80">{card.code}</p>

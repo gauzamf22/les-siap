@@ -84,6 +84,11 @@
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
   }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a {
+    cursor: pointer;
+  }
   .pill {
     display: inline-flex;
     align-items: center;
@@ -159,6 +164,23 @@
   50% { transform: translateY(-7px); }
 }
 
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-left { transform: translate3d(-30px, 0, 0); }
+.reveal-right { transform: translate3d(30px, 0, 0); }
+.reveal-scale { transform: scale(0.96); }
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
 .animate-marquee { animation: marquee 34s linear infinite; }
 .animate-swing-a { animation: swing-a 7s ease-in-out infinite; }
 .animate-swing-b { animation: swing-b 8.5s ease-in-out infinite; }
@@ -170,6 +192,7 @@
   .animate-marquee, .animate-swing-a, .animate-swing-b, .animate-fade-up, .animate-float {
     animation: none !important;
   }
+  .reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

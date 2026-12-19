@@ -56,7 +56,7 @@ export function ProgramSwitcher({ packages }: { packages: PublicPackage[] }) {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {shown.map((pkg) => (
-            <article key={pkg.id} className="card flex flex-col p-6">
+            <article key={pkg.id} className="card flex flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lift">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="mono-label">{pkg.mode === "online" ? "Online" : "Offline · Jogja"}</p>

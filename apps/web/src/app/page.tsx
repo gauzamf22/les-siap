@@ -1,5 +1,6 @@
 import type { LandingPayload } from "@lessiap/shared";
 import { Intro } from "@/components/three/intro";
+import { Reveal } from "@/components/motion/reveal";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { WhatsAppFloat } from "@/components/chat/whatsapp-float";
 import { FALLBACK_LANDING } from "@/content/fallback";
@@ -28,18 +29,42 @@ export default async function LandingPage() {
       <Intro />
       <SiteHeader />
       <main id="konten">
-        <Hero data={data} />
-        <TrustMarquee />
-        <HowItWorks />
-        <ProblemSolver />
-        <ProgramSwitcher packages={data.packages.length ? data.packages : FALLBACK_LANDING.packages} />
-        <SubtestTable />
-        <TrialTeaser />
-        <DrillShowcase />
-        <TutorsHanging />
-        <TestimonialWall testimonials={data.testimonials.length ? data.testimonials : FALLBACK_LANDING.testimonials} />
-        <Faq />
-        <FinalCta />
+        <Reveal direction="up">
+          <Hero data={data} />
+        </Reveal>
+        <Reveal direction="left">
+          <TrustMarquee />
+        </Reveal>
+        <Reveal direction="up">
+          <HowItWorks />
+        </Reveal>
+        <Reveal direction="up">
+          <ProblemSolver />
+        </Reveal>
+        <Reveal direction="up">
+          <ProgramSwitcher packages={data.packages.length ? data.packages : FALLBACK_LANDING.packages} />
+        </Reveal>
+        <Reveal direction="left">
+          <SubtestTable />
+        </Reveal>
+        <Reveal direction="scale">
+          <TrialTeaser />
+        </Reveal>
+        <Reveal direction="up">
+          <DrillShowcase />
+        </Reveal>
+        <Reveal direction="up">
+          <TutorsHanging />
+        </Reveal>
+        <Reveal direction="up">
+          <TestimonialWall testimonials={data.testimonials.length ? data.testimonials : FALLBACK_LANDING.testimonials} />
+        </Reveal>
+        <Reveal direction="up">
+          <Faq />
+        </Reveal>
+        <Reveal direction="up">
+          <FinalCta />
+        </Reveal>
       </main>
       <SiteFooter />
       <WhatsAppFloat />

@@ -17,7 +17,7 @@ export function TestimonialWall({ testimonials }: { testimonials: PublicTestimon
           {testimonials.map((item, index) => (
             <article
               key={item.id}
-              className={`card group flex min-w-[82%] snap-start flex-col p-5 sm:min-w-0 ${index % 2 === 1 ? "sm:translate-y-6" : ""}`}
+              className={`card group flex min-w-[82%] snap-start flex-col p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift sm:min-w-0 ${index % 2 === 1 ? "sm:translate-y-6" : ""}`}
             >
               <div className="flex items-center gap-3">
                 <div className="relative size-12 shrink-0 overflow-hidden rounded-full border border-line bg-paper">
