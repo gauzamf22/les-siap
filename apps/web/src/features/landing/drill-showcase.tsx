@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import { SectionHeading } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
 import { Pena } from "@/components/characters/keca";
+import { cn } from "@/lib/cn";
 
 const ITEMS = [
   { n: "01", label: "Pilih jawaban", detail: "Klik opsi atau tekan angka 1 sampai 5. Jawaban tersimpan di perangkat sebelum dikumpulkan." },
@@ -8,7 +12,19 @@ const ITEMS = [
   { n: "03", label: "Baca kenapa", detail: "Jawabanmu, kunci, dan pembahasan tampil berdampingan untuk setiap soal." },
 ];
 
+const OPTIONS = [
+  { label: "A", text: "17" },
+  { label: "B", text: "19" },
+  { label: "C", text: "21" },
+  { label: "D", text: "23" },
+];
+
+const ANSWER = "19";
+
 export function DrillShowcase() {
+  const [picked, setPicked] = useState<string | null>(null);
+  const correct = picked === ANSWER;
+
   return (
     <section className="bg-surface py-20 sm:py-28">
       <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -31,7 +47,7 @@ export function DrillShowcase() {
           </div>
           <div className="mt-6 flex items-center gap-3">
             <Pena size={54} />
-            <p className="text-[0.8rem] text-ink-soft">Tekan 1 sampai 5 untuk menjawab lebih cepat di desktop.</p>
+            <p className="text-[0.8rem] text-ink-soft">Tekan 1 sampai 5 untuk menjawab lebih cepat di desktop. Contoh di samping bisa kamu klik.</p>
           </div>
         </div>
 
@@ -53,30 +69,53 @@ export function DrillShowcase() {
             Jika x = 2 dan y = 3, berapakah nilai dari (x + y)² − xy?
           </p>
 
-          <div className="mt-4 grid gap-2">
-            {[
-              { label: "A", text: "17", state: "idle" },
-              { label: "B", text: "19", state: "correct" },
-              { label: "C", text: "21", state: "idle" },
-              { label: "D", text: "23", state: "idle" },
-            ].map((option) => (
-              <div
-                key={option.label}
-                className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 ${
-                  option.state === "correct" ? "border-brand/40 bg-lime/25" : "border-line"
-                }`}
-              >
-                <span className="grid size-7 place-items-center rounded-lg border border-line bg-paper font-mono text-[0.7rem]">{option.label}</span>
-                <span className="text-[0.9rem]">{option.text}</span>
-                {option.state === "correct" ? <span className="ml-auto text-[0.7rem] font-semibold text-brand-deep">Benar</span> : null}
-              </div>
-            ))}
+          <div className="mt-4 grid gap-2" role="radiogroup" aria-label="Contoh soal latihan">
+            {OPTIONS.map((option) => {
+              const isAnswer = option.text === ANSWER;
+              const isPicked = option.text === picked;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  role="radio"
+                  aria-checked={isPicked}
+                  onClick={() => setPicked(option.text)}
+                  className={cn(
+                    "flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors",
+                    "cursor-pointer hover:border-brand/40 hover:bg-paper",
+                    !isPicked && "border-line bg-surface",
+                    isPicked && isAnswer && "border-brand/50 bg-lime/25",
+                    isPicked && !isAnswer && "border-amber bg-amber/20",
+                    picked !== null && !isPicked && isAnswer && "border-brand/40 bg-lime/10",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "grid size-7 place-items-center rounded-lg border font-mono text-[0.7rem]",
+                      isPicked && isAnswer ? "border-brand-deep bg-brand-deep text-paper" : "border-line bg-paper",
+                    )}
+                  >
+                    {option.label}
+                  </span>
+                  <span className="text-[0.9rem]">{option.text}</span>
+                  {isPicked ? (
+                    <span className={cn("ml-auto text-[0.7rem] font-semibold", isAnswer ? "text-brand-deep" : "text-ink-soft")}>
+                      {isAnswer ? "Benar" : "Coba lagi"}
+                    </span>
+                  ) : picked !== null && isAnswer ? (
+                    <span className="ml-auto text-[0.7rem] font-semibold text-brand-deep">Kunci</span>
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
 
           <div className="mt-4 rounded-2xl bg-brand-deep p-4 text-paper">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[0.55rem] tracking-[0.16em] text-lime">KENAPA</p>
-              <span className="font-mono text-[0.55rem] text-paper/50">PEMBAHASAN</span>
+              <span className="font-mono text-[0.55rem] text-paper/50">
+                {picked ? (correct ? "JAWABANMU TEPAT" : "LIHAT KUNCI") : "PEMBAHASAN"}
+              </span>
             </div>
             <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/85">
               (2 + 3)² − 2×3 = 25 − 6 = 19. Kerjakan tanda kurung dulu, lalu perkalian, baru pengurangan.

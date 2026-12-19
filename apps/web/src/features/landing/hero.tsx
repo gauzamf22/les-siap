@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { KecaMascot } from "@/components/characters/keca";
 import { ButtonLink } from "@/components/ui/button";
+import { HeroDemoCard } from "@/features/landing/hero-demo";
 import { Eyebrow } from "@/components/ui/section";
 import { formatNumber } from "@/lib/format";
 import type { LandingPayload } from "@lessiap/shared";
@@ -86,41 +87,7 @@ export function Hero({ data }: { data: LandingPayload }) {
 
           <div className="relative">
             <div className="relative mx-auto max-w-md">
-              <div className="card gloss relative z-10 overflow-hidden p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="mono-label">Latihan hari ini</p>
-                    <p className="mt-1 font-display text-xl font-bold">Bilangan & operasi</p>
-                  </div>
-                  <span className="rounded-full bg-brand/10 px-2.5 py-1 font-mono text-[0.65rem] text-brand-deep">12 SOAL</span>
-                </div>
-                <div className="mt-4 space-y-2.5">
-                  {[
-                    ["A", "2/3", false],
-                    ["B", "3/4", false],
-                    ["C", "4/5", true],
-                  ].map(([label, body, correct]) => (
-                    <div
-                      key={label as string}
-                      className={
-                        correct
-                          ? "flex items-center gap-3 rounded-xl border border-brand/30 bg-brand/8 px-3 py-2.5"
-                          : "flex items-center gap-3 rounded-xl border border-line px-3 py-2.5"
-                      }
-                    >
-                      <span className="grid size-7 place-items-center rounded-lg border border-line bg-paper font-mono text-[0.7rem]">{label as string}</span>
-                      <span className="text-[0.9rem] font-medium">{body as string}</span>
-                      {correct ? <span className="ml-auto text-[0.7rem] font-semibold text-brand">Benar</span> : null}
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 rounded-xl bg-brand-deep p-3.5 text-paper">
-                  <p className="font-mono text-[0.58rem] tracking-[0.16em] text-lime">KENAPA</p>
-                  <p className="mt-1 text-[0.82rem] leading-relaxed text-paper/85">
-                    Samakan penyebut dulu: 2/3 = 10/15, 3/4 = 11,25/15, 4/5 = 12/15. Jadi 4/5 paling besar.
-                  </p>
-                </div>
-              </div>
+              <HeroDemoCard />
 
               <div className="absolute -bottom-16 -left-16 z-20 hidden animate-float sm:block">
                 <KecaMascot size={98} mood="happy" />
