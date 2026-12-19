@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { build } from "esbuild";
 
 const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-const external = Object.keys(pkg.dependencies ?? {}).filter((name) => name !== "@lessiap/shared");
+const external = Object.keys(pkg.dependencies ?? {}).filter((name) => name !== "@lessiap/shared" && name !== "sanitize-html");
 
 await build({
   entryPoints: ["src/vercel/entry.ts"],
