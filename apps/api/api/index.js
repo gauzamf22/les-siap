@@ -2825,7 +2825,7 @@ async function buildApp(opts = {}) {
   return app;
 }
 
-// api/index.ts
+// src/vercel/entry.ts
 var appPromise = buildApp().then(async (app) => {
   await app.ready();
   return app;

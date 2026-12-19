@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { buildApp } from "../src/app.js";
+import { buildApp } from "../app.js";
 
 // Vercel reuses the instance between invocations of the same lambda.
 const appPromise = buildApp().then(async (app) => {

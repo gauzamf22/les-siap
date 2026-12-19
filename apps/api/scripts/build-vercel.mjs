@@ -5,7 +5,7 @@ const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const external = Object.keys(pkg.dependencies ?? {}).filter((name) => name !== "@lessiap/shared");
 
 await build({
-  entryPoints: ["api/index.ts"],
+  entryPoints: ["src/vercel/entry.ts"],
   outfile: "api/index.js",
   bundle: true,
   platform: "node",
