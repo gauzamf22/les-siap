@@ -24,21 +24,23 @@ const pageSchema = z.object({ page: z.coerce.number().int().min(1).max(1000).def
 const rangeSchema = z.object({ range: z.enum(["week", "all"]).default("week") });
 
 async function leaderboard(range: "week" | "all", limit: number, meId: string) {
-  const base = await db
-    .select({ id: users.id, name: users.name, show: users.showInLeaderboard, xp: users.xp })
-    .from(users)
-    .where(and(eq(users.role, "student"), eq(users.status, "active")));
+  const weekSince = new Date(Date.now() - 7 * 86400_000);
+  const [base, sums] = await Promise.all([
+    db
+      .select({ id: users.id, name: users.name, show: users.showInLeaderboard, xp: users.xp })
+      .from(users)
+      .where(and(eq(users.role, "student"), eq(users.status, "active"))),
+    range === "week"
+      ? db
+          .select({ userId: attempts.userId, xp: sum(attempts.xpAwarded) })
+          .from(attempts)
+          .where(and(eq(attempts.status, "submitted"), gte(attempts.submittedAt, weekSince)))
+          .groupBy(attempts.userId)
+      : Promise.resolve([]),
+  ]);
 
   const weekXp = new Map<string, number>();
-  if (range === "week") {
-    const since = new Date(Date.now() - 7 * 86400_000);
-    const sums = await db
-      .select({ userId: attempts.userId, xp: sum(attempts.xpAwarded) })
-      .from(attempts)
-      .where(and(eq(attempts.status, "submitted"), gte(attempts.submittedAt, since)))
-      .groupBy(attempts.userId);
-    for (const row of sums) weekXp.set(row.userId, Number(row.xp ?? 0));
-  }
+  for (const row of sums) weekXp.set(row.userId, Number(row.xp ?? 0));
 
   const ranked = base
     .map((u) => ({ ...u, score: range === "week" ? (weekXp.get(u.id) ?? 0) : u.xp }))
@@ -54,22 +56,23 @@ async function leaderboard(range: "week" | "all", limit: number, meId: string) {
   const ids = selected.map((u) => u.id);
   if (!ids.length) return { rows: [] as LeaderboardRow[], ownRank: null };
 
-  const agg = await db
-    .select({
-      userId: attempts.userId,
-      correct: sum(attempts.correctCount),
-      total: sum(attempts.totalQuestions),
-    })
-    .from(attempts)
-    .where(and(inArray(attempts.userId, ids), inArray(attempts.status, ["submitted", "expired"])))
-    .groupBy(attempts.userId);
-  const accuracy = new Map(agg.map((a) => [a.userId, percent(Number(a.correct ?? 0), Number(a.total ?? 0))]));
-
   const since = new Date(Date.now() - 120 * 86400_000);
-  const dateRows = await db
-    .select({ userId: attempts.userId, startedAt: attempts.startedAt })
-    .from(attempts)
-    .where(and(inArray(attempts.userId, ids), gte(attempts.startedAt, since), ne(attempts.status, "in_progress")));
+  const [agg, dateRows] = await Promise.all([
+    db
+      .select({
+        userId: attempts.userId,
+        correct: sum(attempts.correctCount),
+        total: sum(attempts.totalQuestions),
+      })
+      .from(attempts)
+      .where(and(inArray(attempts.userId, ids), inArray(attempts.status, ["submitted", "expired"])))
+      .groupBy(attempts.userId),
+    db
+      .select({ userId: attempts.userId, startedAt: attempts.startedAt })
+      .from(attempts)
+      .where(and(inArray(attempts.userId, ids), gte(attempts.startedAt, since), ne(attempts.status, "in_progress"))),
+  ]);
+  const accuracy = new Map(agg.map((a) => [a.userId, percent(Number(a.correct ?? 0), Number(a.total ?? 0))]));
   const datesByUser = new Map<string, Date[]>();
   for (const row of dateRows) {
     const list = datesByUser.get(row.userId) ?? [];
@@ -111,38 +114,93 @@ export async function studentRoutes(app: FastifyInstance) {
 
   app.get("/overview", async (request) => {
     const user = requireActive(request);
-    const [agg] = await db
-      .select({
-        attempts: count(),
-        correct: sum(attempts.correctCount),
-        total: sum(attempts.totalQuestions),
-      })
-      .from(attempts)
-      .where(and(eq(attempts.userId, user.id), inArray(attempts.status, ["submitted", "expired"])));
-
-    const perSubtestRows = await db
-      .select({
-        subtest: chapters.subtest,
-        correct: sql<number>`count(*) filter (where ${attemptItems.isCorrect})`,
-        answered: count(attemptItems.id),
-      })
-      .from(attemptItems)
-      .innerJoin(attempts, eq(attemptItems.attemptId, attempts.id))
-      .innerJoin(questions, eq(attemptItems.questionId, questions.id))
-      .innerJoin(chapters, eq(questions.chapterId, chapters.id))
-      .where(
-        and(
-          eq(attempts.userId, user.id),
-          inArray(attempts.status, ["submitted", "expired"]),
-          isNotNull(attemptItems.isCorrect),
-        ),
-      )
-      .groupBy(chapters.subtest);
-
-    const attemptDates = await db
-      .select({ startedAt: attempts.startedAt, status: attempts.status })
-      .from(attempts)
-      .where(and(eq(attempts.userId, user.id), gte(attempts.startedAt, new Date(Date.now() - 120 * 86400_000))));
+    const now = new Date();
+    const heatSince = new Date(now.getTime() - 120 * 86400_000);
+    const [
+      [agg],
+      perSubtestRows,
+      attemptDates,
+      [nextClass],
+      [enrollment],
+      recent,
+      news,
+      attemptedChapters,
+      chapterList,
+      board,
+    ] = await Promise.all([
+      db
+        .select({
+          attempts: count(),
+          correct: sum(attempts.correctCount),
+          total: sum(attempts.totalQuestions),
+        })
+        .from(attempts)
+        .where(and(eq(attempts.userId, user.id), inArray(attempts.status, ["submitted", "expired"]))),
+      db
+        .select({
+          subtest: chapters.subtest,
+          correct: sql<number>`count(*) filter (where ${attemptItems.isCorrect})`,
+          answered: count(attemptItems.id),
+        })
+        .from(attemptItems)
+        .innerJoin(attempts, eq(attemptItems.attemptId, attempts.id))
+        .innerJoin(questions, eq(attemptItems.questionId, questions.id))
+        .innerJoin(chapters, eq(questions.chapterId, chapters.id))
+        .where(
+          and(
+            eq(attempts.userId, user.id),
+            inArray(attempts.status, ["submitted", "expired"]),
+            isNotNull(attemptItems.isCorrect),
+          ),
+        )
+        .groupBy(chapters.subtest),
+      db
+        .select({ startedAt: attempts.startedAt, status: attempts.status })
+        .from(attempts)
+        .where(and(eq(attempts.userId, user.id), gte(attempts.startedAt, heatSince))),
+      db
+        .select()
+        .from(classSessions)
+        .where(and(eq(classSessions.isPublished, true), gte(classSessions.startsAt, now)))
+        .orderBy(asc(classSessions.startsAt))
+        .limit(1),
+      db
+        .select({
+          name: packages.name,
+          sessionsPerMonth: packages.sessionsPerMonth,
+          minutesPerSession: packages.minutesPerSession,
+          sessionsUsed: enrollments.sessionsUsed,
+          expiresAt: enrollments.expiresAt,
+        })
+        .from(enrollments)
+        .innerJoin(packages, eq(enrollments.packageId, packages.id))
+        .where(and(eq(enrollments.userId, user.id), eq(enrollments.status, "active")))
+        .orderBy(desc(enrollments.startedAt))
+        .limit(1),
+      db
+        .select()
+        .from(attempts)
+        .where(eq(attempts.userId, user.id))
+        .orderBy(desc(attempts.startedAt))
+        .limit(5),
+      db
+        .select({
+          id: announcements.id,
+          title: announcements.title,
+          body: announcements.body,
+          publishedAt: announcements.publishedAt,
+        })
+        .from(announcements)
+        .where(and(eq(announcements.isPublished, true), inArray(announcements.audience, ["all", "students"])))
+        .orderBy(sql`${announcements.publishedAt} desc nulls last`)
+        .limit(4),
+      db
+        .select({ chapterId: attempts.chapterId })
+        .from(attempts)
+        .where(and(eq(attempts.userId, user.id), isNotNull(attempts.chapterId))),
+      db.select().from(chapters).orderBy(asc(chapters.sortOrder)),
+      leaderboard("all", 5, user.id),
+    ]);
 
     const heatCounts = new Map<string, number>();
     for (const row of attemptDates) {
@@ -150,60 +208,12 @@ export async function studentRoutes(app: FastifyInstance) {
       const key = jakartaDate(row.startedAt);
       heatCounts.set(key, (heatCounts.get(key) ?? 0) + 1);
     }
-
-    const [nextClass] = await db
-      .select()
-      .from(classSessions)
-      .where(and(eq(classSessions.isPublished, true), gte(classSessions.startsAt, new Date())))
-      .orderBy(asc(classSessions.startsAt))
-      .limit(1);
-
-    const [enrollment] = await db
-      .select({
-        name: packages.name,
-        sessionsPerMonth: packages.sessionsPerMonth,
-        minutesPerSession: packages.minutesPerSession,
-        sessionsUsed: enrollments.sessionsUsed,
-        expiresAt: enrollments.expiresAt,
-      })
-      .from(enrollments)
-      .innerJoin(packages, eq(enrollments.packageId, packages.id))
-      .where(and(eq(enrollments.userId, user.id), eq(enrollments.status, "active")))
-      .orderBy(desc(enrollments.startedAt))
-      .limit(1);
-
-    const recent = await db
-      .select()
-      .from(attempts)
-      .where(eq(attempts.userId, user.id))
-      .orderBy(desc(attempts.startedAt))
-      .limit(5);
-
-    const news = await db
-      .select({
-        id: announcements.id,
-        title: announcements.title,
-        body: announcements.body,
-        publishedAt: announcements.publishedAt,
-      })
-      .from(announcements)
-      .where(and(eq(announcements.isPublished, true), inArray(announcements.audience, ["all", "students"])))
-      .orderBy(sql`${announcements.publishedAt} desc nulls last`)
-      .limit(4);
-
-    const attemptedChapters = await db
-      .select({ chapterId: attempts.chapterId })
-      .from(attempts)
-      .where(and(eq(attempts.userId, user.id), isNotNull(attempts.chapterId)));
     const tried = new Set(attemptedChapters.map((r) => r.chapterId).filter((v): v is string => Boolean(v)));
-    const chapterList = await db.select().from(chapters).orderBy(asc(chapters.sortOrder));
     const recommended =
       chapterList.find((c) => !tried.has(c.id) && c.priority === "high") ??
       chapterList.find((c) => !tried.has(c.id)) ??
       chapterList[0] ??
       null;
-
-    const board = await leaderboard("all", 5, user.id);
 
     return {
       user: toSessionUser(user),

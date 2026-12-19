@@ -51,6 +51,7 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
         <Link
           key={item.href}
           href={item.href}
+          prefetch={false}
           onClick={() => setOpen(false)}
           aria-current={isActive(item.href) ? "page" : undefined}
           className={cn(
@@ -139,6 +140,7 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
                 "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[0.62rem] font-semibold",

@@ -16,23 +16,31 @@ export function PendingStatus({ user }: { user: SessionUser }) {
   useEffect(() => {
     if (status === "active") return;
     let cancelled = false;
-    const timer = window.setInterval(async () => {
+    const check = async () => {
       try {
         const me = await api.get<{ user: SessionUser }>("/auth/me");
         if (cancelled) return;
         setStatus(me.user.status);
         setChecked(new Date());
         if (me.user.status === "active") {
+          window.clearInterval(timer);
+          router.replace("/dashboard");
           router.refresh();
-          router.push("/dashboard");
         }
       } catch {
         // Keep the page calm during transient failures.
       }
-    }, 15_000);
+    };
+    const timer = window.setInterval(() => void check(), 2_000);
+    void check();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, [status, router]);
 

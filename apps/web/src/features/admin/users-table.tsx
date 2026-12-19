@@ -82,11 +82,16 @@ export function UsersTable({ initialStatus }: { initialStatus?: string }) {
     void load();
   }, [load]);
 
-  async function patch(row: UserRow, body: Record<string, unknown>, confirmText?: string) {
+  async function patch(row: UserRow, body: Record<string, unknown>, confirmText?: string, waitMs = 0) {
     if (confirmText && !window.confirm(confirmText)) return;
     setActionId(row.id);
     setError(null);
     try {
+      if (waitMs > 0) {
+        const { promise, resolve } = Promise.withResolvers<void>();
+        window.setTimeout(resolve, waitMs);
+        await promise;
+      }
       await api.patch(`/admin/users/${row.id}`, body);
       await load();
     } catch (caught) {
@@ -188,12 +193,13 @@ export function UsersTable({ initialStatus }: { initialStatus?: string }) {
                             row,
                             { status: next ? "active" : "pending" },
                             next ? undefined : `Batalkan verifikasi ${row.name}? Akun kembali menunggu.`,
+                            next ? 1500 : 0,
                           );
                         }}
                         aria-label={`Verifikasi ${row.name}`}
                         className="size-4 accent-[#0B3D2E]"
                       />
-                      <span className="text-[0.76rem] text-ink-soft">Terverifikasi</span>
+                      <span className="text-[0.76rem] text-ink-soft">{actionId === row.id ? "Memproses…" : "Terverifikasi"}</span>
                     </label>
                   </td>
                   <td className="px-3 py-3"><Badge tone={STATUS_TONE[row.status]}>{row.status}</Badge></td>

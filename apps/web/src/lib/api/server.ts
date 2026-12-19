@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import type { SessionUser } from "@lessiap/shared";
 
@@ -47,6 +48,4 @@ export interface MePayload {
   announcements: Array<{ id: string; title: string; body: string; publishedAt: string | null }>;
 }
 
-export async function currentUser(): Promise<MePayload | null> {
-  return serverApi<MePayload>("/auth/me");
-}
+export const currentUser = cache(async (): Promise<MePayload | null> => serverApi<MePayload>("/auth/me"));

@@ -167,7 +167,7 @@ export function DrillRunner({ attemptId }: { attemptId: string }) {
 
       {error ? <Alert tone="danger">{error}</Alert> : null}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_12rem]">
+      <div className="grid gap-4 lg:grid-cols-[1fr_15rem]">
         <article className="card p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[0.6rem] tracking-[0.14em] text-ink-soft">SOAL {String(index + 1).padStart(2, "0")}</span>
@@ -229,7 +229,7 @@ export function DrillRunner({ attemptId }: { attemptId: string }) {
             <p className="mono-label">Navigasi</p>
             <span className="font-mono text-[0.7rem]">{answeredCount}/{data.items.length}</span>
           </div>
-          <div className="mt-4 grid grid-cols-4 gap-2.5">
+          <div className="mt-4 grid grid-cols-6 gap-3 sm:grid-cols-8 lg:grid-cols-4">
             {data.items.map((item, itemIndex) => {
               const value = answers[item.questionId];
               const filled = item.type === "multiple_choice" ? value?.selectedIndex !== undefined : (value?.selectedText ?? "").trim() !== "";
@@ -241,7 +241,7 @@ export function DrillRunner({ attemptId }: { attemptId: string }) {
                   aria-label={`Soal ${itemIndex + 1}${filled ? ", sudah dijawab" : ""}`}
                   aria-current={itemIndex === index ? "true" : undefined}
                   className={cn(
-                    "grid size-10 place-items-center rounded-xl border font-mono text-[0.76rem] transition-colors hover:border-brand/50",
+                    "grid aspect-square w-full place-items-center rounded-xl border font-mono text-[0.8rem] transition-colors hover:border-brand/50",
                     itemIndex === index
                       ? "border-brand-deep bg-brand-deep text-paper"
                       : filled
