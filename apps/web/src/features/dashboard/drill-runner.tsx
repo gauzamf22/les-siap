@@ -224,12 +224,12 @@ export function DrillRunner({ attemptId }: { attemptId: string }) {
           </div>
         </article>
 
-        <aside className="card h-fit p-4">
-          <div className="flex items-center justify-between">
+        <aside className="card h-fit p-5">
+          <div className="flex items-center justify-between gap-3">
             <p className="mono-label">Navigasi</p>
             <span className="font-mono text-[0.7rem]">{answeredCount}/{data.items.length}</span>
           </div>
-          <div className="mt-3 grid grid-cols-5 gap-1.5">
+          <div className="mt-4 grid grid-cols-4 gap-2.5">
             {data.items.map((item, itemIndex) => {
               const value = answers[item.questionId];
               const filled = item.type === "multiple_choice" ? value?.selectedIndex !== undefined : (value?.selectedText ?? "").trim() !== "";
@@ -241,7 +241,7 @@ export function DrillRunner({ attemptId }: { attemptId: string }) {
                   aria-label={`Soal ${itemIndex + 1}${filled ? ", sudah dijawab" : ""}`}
                   aria-current={itemIndex === index ? "true" : undefined}
                   className={cn(
-                    "grid size-9 place-items-center rounded-lg border font-mono text-[0.72rem]",
+                    "grid size-10 place-items-center rounded-xl border font-mono text-[0.76rem] transition-colors hover:border-brand/50",
                     itemIndex === index
                       ? "border-brand-deep bg-brand-deep text-paper"
                       : filled
