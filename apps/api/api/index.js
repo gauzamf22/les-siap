@@ -14598,10 +14598,15 @@ async function authRoutes(app) {
     { config: { rateLimit: parseRate(env.RATE_LIMIT_LOGIN, { max: 10, timeWindow: "15 minutes" }) } },
     async (request, reply) => {
       const input = parse(loginSchema, request.body);
-      const identifier = input.identifier.toLowerCase();
+      const invisible = /[\u200B-\u200D\uFEFF]/g;
+      const identifier = input.identifier.replace(invisible, "").toLowerCase();
       const [user] = await db.select().from(users).where(or(eq3(users.email, identifier), eq3(users.username, identifier))).limit(1);
       if (!user) throw new AppError("INVALID_CREDENTIALS", "Email atau password salah.", 401);
-      const ok = await verifyPassword(user.passwordHash, input.password);
+      let ok = await verifyPassword(user.passwordHash, input.password);
+      if (!ok) {
+        const cleaned = input.password.replace(invisible, "").trim();
+        if (cleaned && cleaned !== input.password) ok = await verifyPassword(user.passwordHash, cleaned);
+      }
       if (!ok) throw new AppError("INVALID_CREDENTIALS", "Email atau password salah.", 401);
       if (user.status === "suspended") {
         throw new AppError("ACCOUNT_SUSPENDED", "Akunmu sedang dibekukan. Hubungi admin.", 403);
@@ -15881,6 +15886,12 @@ async function buildApp(opts = {}) {
       return reply.code(503).send({ ok: false, db: false, version: "0.1.0" });
     }
   });
+  app.get("/", async () => ({
+    name: "Les SIAP API",
+    status: "ok",
+    health: "/api/health",
+    endpoints: ["/api/public/landing", "/api/auth/login", "/api/student/overview", "/api/admin/overview"]
+  }));
   app.setNotFoundHandler((request, reply) => {
     reply.code(404).send({
       error: { code: "NOT_FOUND", message: "Endpoint tidak ditemukan." },

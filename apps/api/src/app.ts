@@ -80,6 +80,13 @@ export async function buildApp(opts: { logger?: boolean } = {}): Promise<Fastify
     }
   });
 
+  app.get("/", async () => ({
+    name: "Les SIAP API",
+    status: "ok",
+    health: "/api/health",
+    endpoints: ["/api/public/landing", "/api/auth/login", "/api/student/overview", "/api/admin/overview"],
+  }));
+
   app.setNotFoundHandler((request, reply) => {
     reply.code(404).send({
       error: { code: "NOT_FOUND", message: "Endpoint tidak ditemukan." },
